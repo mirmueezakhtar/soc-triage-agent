@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOC triage agent</title>
+<meta name="description" content="An AI agent that turns hundreds of Wazuh alerts into a few cases with a verdict. Runs in your browser.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src *; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body class="start">
+<header>
+  <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l11 4.500v8c0 7-4.800 11.500-11 13.500C9.800 27 5 22.500 5 15.500v-8z"/><circle cx="16" cy="15" r="3.200"/><path d="M16 8.500v3M16 18.200v3M9.500 15h3.200M19.300 15h3.200"/></svg>SOC triage agent</a>
+  <div class="acts"><button id="who" type="button"><i></i><span>Built-in rules</span></button><button id="report" type="button" hidden>Save report</button><button id="again" type="button" hidden>New alerts</button></div>
+</header>
+<section id="stage">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div id="intro">
+    <h1>Hundreds of alerts came in tonight. Which ones matter?</h1>
+    <p>The agent sorts your Wazuh alerts into cases, looks into each one and tells you what to do first. It shows every step, so you can check it.</p>
+    <div class="go"><button id="demo" class="big" type="button">Watch it work on an example</button><label class="big ghost" id="drop"><input type="file" id="file" accept=".json,.jsonl,.log,.txt"><span>Open your alerts.json</span></label></div>
+    <p class="small">Your alerts stay in this browser, unless you connect an AI model.</p>
+    <p id="error" role="alert"></p>
+  </div>
+  <div id="funnel" hidden><div><b id="n1">0</b><span>alerts</span></div><svg viewBox="0 0 40 20" aria-hidden="true"><path d="M2 10h33M28 3l8 7-8 7"/></svg><div><b id="n2">0</b><span>cases</span></div><svg viewBox="0 0 40 20" aria-hidden="true"><path d="M2 10h33M28 3l8 7-8 7"/></svg><div class="hot"><b id="n3">0</b><span>need you</span></div><button id="skip" type="button">Skip the animation</button></div>
+</section>
+<main hidden><nav id="list" aria-label="Cases"></nav><article id="case" aria-live="polite"></article></main>
+<dialog id="settings"><form method="dialog">
+  <h2>Who decides?</h2>
+  <p>The built-in rules work without any key. With a model, the agent chooses its own questions and writes in its own words.</p>
+  <label>Use<select id="preset"><option value="">Built-in rules</option></select></label>
+  <div id="model" hidden><label>Address<input id="base" spellcheck="false" autocomplete="off"></label><label>Model<input id="mname" spellcheck="false" autocomplete="off"></label><label id="keyrow">API key<input id="key" type="password" autocomplete="off"></label>
+  <p class="note">The alerts are sent to this address. The key stays in this tab and is gone when you close it. For Ollama, start it with OLLAMA_ORIGINS set to the address of this page.</p></div>
+  <label>Addresses you know, one per line<textarea id="known" rows="4" spellcheck="false"></textarea></label>
+  <div class="row"><button type="button" id="try" hidden>Test the model</button><span id="tryout" role="status"></span><button class="main" value="ok">Save</button></div>
+</form></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
