@@ -1,0 +1,9 @@
+{
+  "name": "soc-triage-agent",
+  "version": "1.0.0",
+  "description": "AI agent that turns hundreds of Wazuh alerts into a few cases with a verdict",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}
